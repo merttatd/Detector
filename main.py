@@ -10,19 +10,23 @@ def run(n,t):
   op=ort.SessionOptions();op.intra_op_num_threads=5;op.inter_op_num_threads=1
   op.enable_cpu_mem_arena=False
   tok=tokenizers.Tokenizer.from_file(n+'.json')
-  tok.no_padding();tok.enable_truncation(max_length={'gpt':192,'bert':512,'embed':256}[n])
+  tok.no_padding();tok.enable_truncation(max_length={'multi':384,'gpt':192,'bert':512,'embed':256}[n])
   models[n]=(tok,ort.InferenceSession(n+'.onnx',op,providers=['CPUExecutionProvider']))
  tok,s=models[n];x=np.array([tok.encode(t).ids],dtype=np.int64)
  inputs={i.name:(x if i.name=='input_ids' else np.empty((1,12,0,64),dtype=np.float32) if 'past_key' in i.name else np.zeros_like(x) if i.name=='token_type_ids' else np.arange(x.shape[1],dtype=np.int64)[None,:] if i.name=='position_ids' else np.ones_like(x)) for i in s.get_inputs()}
  y=s.run([s.get_outputs()[0].name],inputs)[0][0]
+ if n=='multi':return float(y.item())
  if n=='bert':return float(y[1]-y[0])
  if n=='embed':
   u=y.mean(0);return u/max(1e-8,np.linalg.norm(u))
  if len(x[0])<2:return 0
  z=y[:-1];z-=z.max(1,keepdims=True)
  return float(np.log(np.exp(z).sum(1)).mean()-z[np.arange(len(z)),x[0,1:]].mean())
-def analyze(t):
- return [run('bert',t),run('gpt',t),run('embed',t).tolist()]
+def analyze(req):
+ lang,t=req
+ multi=run("multi",t)
+ if lang=="tr":return [None,None,[],multi]
+ return [run('bert',t),run('gpt',t),run('embed',t).tolist(),multi]
 if __name__=='__main__':
  token='/'+secrets.token_urlsafe(24)
  last=time.monotonic()

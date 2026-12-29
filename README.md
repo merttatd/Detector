@@ -1,23 +1,23 @@
-# Detector 4.0
+# Detector 5.0
 
-Türkçe ve İngilizce metinlerde AI yazımına benzeyen, insan yazımına benzeyen ve belirsiz kalan bölümleri renklendiren yerel analiz aracı. DOCX, TXT, yapıştırma ve PDF olarak yazdırma desteği sunar.
+Türkçe ve İngilizce metinlerde AI yazımına benzeyen, insan yazımına benzeyen ve belirsiz kalan bölümleri renklendirir. DOCX, TXT ve yapıştırılan metinleri destekler. Analiz yereldir ve GPU gerektirmez.
 
-**Hızlı analiz** için `index.html` dosyasını güncel bir tarayıcıda açın. En az 80 kelimelik düz yazı kullanın.
+**Hızlı kullanım** — `index.html` dosyasını açın ve en az 80 kelimelik düz yazı girin. İngilizce araştırma özetleri için **Akademik · EN** seçeneğini deneyin.
 
-**Derin analiz** İngilizce içindir. Python 3.12 ile aşağıdaki komutları çalıştırın. İlk kurulumda internet gerekir. Model dosyaları yaklaşık 510 MB tutar.
+**Derin analiz** — Python 3.12 ile proje dizininde aşağıdaki komutları çalıştırın. İlk kurulum için internet ve yaklaşık 850 MB model indirmesi gerekir.
 
 ```sh
 python -m venv .venv
 # Windows PowerShell
 .\.venv\Scripts\Activate.ps1
-# macOS / Linux için bunun yerine: source .venv/bin/activate
+# macOS / Linux: source .venv/bin/activate
 python -m pip install -r requirements.txt
 python download.py
 python main.py
 ```
 
-Tarayıcıda **Derin** seçeneğini seçin. Türkçe metinler hızlı modda işlenir. Analiz cihazda çalışır. Belgeler harici sunucuya gönderilmez.
+Tarayıcıda **Derin** modunu seçin. Analiz CPU üzerinde çalışır. Belgeler harici sunucuya gönderilmez.
 
-**Sınırlar** — Yüzdeler incelenen kelimelerin sınıflara dağılımıdır. %0 AI kullanılmadığını kanıtlamaz. Aynı belgenin bölümleri farklı sonuç verebilir. Tek başına akademik karar için kullanmayın.
+Yüzdeler yazarlık olasılığını değil, incelenen kelimelerin sınıflara dağılımını gösterir. Tek başına akademik karar için kullanmayın.
 
-[Yöntem, testler ve kaynaklar](NOTES.md)
+[Yöntem, testler ve sınırlamalar](NOTES.md)

@@ -28,5 +28,15 @@
     "name": "embed.onnx",
     "sha256": "afdb6f1a0e45b715d0bb9b11772f032c399babd23bfc31fed1c170afc848bdb1",
     "url": "https://huggingface.co/Xenova/all-MiniLM-L6-v2/resolve/751bff37182d3f1213fa05d7196b954e230abad9/onnx/model_quantized.onnx"
+  },
+  {
+    "name": "multi.json",
+    "sha256": "fe9c6479253e804cde2e18519a492638d191e6f616728741a201be917f7c0aaa",
+    "url": "https://huggingface.co/sloptotal/multilingual-fast-ai-detector/resolve/c097a4ca9f515ab6df517685765437ba5d97e03e/tokenizer.json"
+  },
+  {
+    "name": "multi.onnx",
+    "sha256": "d621287531d7827167a517db31b917ca3a06761f3c145942f9509dab21ec6871",
+    "url": "https://huggingface.co/sloptotal/multilingual-fast-ai-detector/resolve/c097a4ca9f515ab6df517685765437ba5d97e03e/onnx/model_int8.onnx"
   }
 ]
