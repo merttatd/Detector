@@ -1,0 +1,32 @@
+[
+  {
+    "name": "gpt.json",
+    "sha256": "cda20b8ca044949aa07ac4078420c80d1a57139d5f9f33700e46fb2d891e7c66",
+    "url": "https://huggingface.co/Xenova/distilgpt2/resolve/a41c10485c18a64b6606729b6a082330cbd8f49e/tokenizer.json"
+  },
+  {
+    "name": "gpt.onnx",
+    "sha256": "d605c4b3740df3960e8f84e4c5735af8d81d19105eb915b692272c08cc800b0c",
+    "url": "https://huggingface.co/Xenova/distilgpt2/resolve/a41c10485c18a64b6606729b6a082330cbd8f49e/onnx/model.onnx"
+  },
+  {
+    "name": "bert.json",
+    "sha256": "6c8aaa9a542084f2457eab775d4eeb51f92a70c0fd9de28d5edb0ddec3c08d30",
+    "url": "https://huggingface.co/onnx-community/answerdotai-ModernBERT-base-ai-detector-ONNX/resolve/6f91c75ddff04093a1d9d364d0d525f863b0b694/tokenizer.json"
+  },
+  {
+    "name": "bert.onnx",
+    "sha256": "63ebb553fe2478851e936e28370a643eb06cacf499e16ff4edda6fd3ed3f9209",
+    "url": "https://huggingface.co/onnx-community/answerdotai-ModernBERT-base-ai-detector-ONNX/resolve/6f91c75ddff04093a1d9d364d0d525f863b0b694/onnx/model_quantized.onnx"
+  },
+  {
+    "name": "embed.json",
+    "sha256": "da0e79933b9ed51798a3ae27893d3c5fa4a201126cef75586296df9b4d2c62a0",
+    "url": "https://huggingface.co/Xenova/all-MiniLM-L6-v2/resolve/751bff37182d3f1213fa05d7196b954e230abad9/tokenizer.json"
+  },
+  {
+    "name": "embed.onnx",
+    "sha256": "afdb6f1a0e45b715d0bb9b11772f032c399babd23bfc31fed1c170afc848bdb1",
+    "url": "https://huggingface.co/Xenova/all-MiniLM-L6-v2/resolve/751bff37182d3f1213fa05d7196b954e230abad9/onnx/model_quantized.onnx"
+  }
+]
